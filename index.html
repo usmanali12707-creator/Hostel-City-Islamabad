@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Hostel City Islamabad – Hostels, Services, Food, Rides & Events</title>
+    <meta
+      name="description"
+      content="Discover Park Road hostels, student services, affordable restaurants, ride sharing, reviews, and approved events in Hostel City Islamabad."
+    />
+    <meta name="theme-color" content="#FAFAFA" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('hc-theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var useDark = saved ? saved === 'dark' : prefersDark;
+          if (useDark) {
+            document.documentElement.classList.add('dark');
+          }
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', useDark ? '#111315' : '#FAFAFA');
+        } catch (e) {}
+      })();
+    </script>
+    <meta name="robots" content="index, follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Hostel City Islamabad" />
+    <meta property="og:title" content="Hostel City Islamabad – Hostels, Services, Food, Rides & Events" />
+    <meta
+      property="og:description"
+      content="Discover Park Road hostels, student services, restaurants, ride shares, and approved events in Hostel City Islamabad."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Hostel City Islamabad – Student Living Platform" />
+    <meta
+      name="twitter:description"
+      content="Search Islamabad hostels, services, restaurants, ride shares, and approved events in one installable app."
+    />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="HostelCity" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Hostel City Islamabad",
+        "applicationCategory": "LifestyleApplication",
+        "operatingSystem": "All",
+        "description": "Centralized student living platform for hostels, services, restaurants, ride sharing, reviews, and approved events in Islamabad.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "PKR"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

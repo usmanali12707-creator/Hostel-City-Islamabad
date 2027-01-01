@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+Allow: /hostels
+Allow: /services
+Allow: /restaurants
+Allow: /rides
+Allow: /events
+Allow: /reviews
+Allow: /assistant
+Disallow: /admin
+Disallow: /api/
+
+Sitemap: /sitemap.xml

@@ -1,0 +1,6 @@
+{
+  "name": "Hostel City Islamabad",
+  "description": "Minimalist student living platform and installable PWA for hostels, services, restaurants, ride sharing, events, reviews, and AI guidance in Islamabad.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,245 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Registered user profile for Hostel City Islamabad residents and students.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "university": { "type": "string", "maxLength": 120 },
+        "sector": { "type": "string", "maxLength": 80 },
+        "role": { "type": "string", "enum": ["user"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "university", "sector", "role", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Authorized administrator registry record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "addedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "addedAt"]
+    },
+    "Hostel": {
+      "title": "Hostel",
+      "description": "Student hostel listing in Islamabad.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 120 },
+        "sector": { "type": "string", "maxLength": 80 },
+        "address": { "type": "string", "maxLength": 240 },
+        "mapsUrl": { "type": "string", "maxLength": 400 },
+        "monthlyRent": { "type": "number" },
+        "roomTypes": { "type": "array" },
+        "facilities": { "type": "array" },
+        "messAvailable": { "type": "boolean" },
+        "availableBeds": { "type": "number" },
+        "genderType": { "type": "string", "enum": ["Boys", "Girls", "Co-living"] },
+        "contact": { "type": "string", "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 1200 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected", "suspended"] },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "sector", "address", "mapsUrl", "monthlyRent", "roomTypes", "facilities", "messAvailable", "availableBeds", "genderType", "contact", "description", "ownerId", "status", "isDemo", "createdAt", "updatedAt"]
+    },
+    "Restaurant": {
+      "title": "Restaurant",
+      "description": "Student-friendly restaurant listing near Islamabad hostel sectors.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 120 },
+        "sector": { "type": "string", "maxLength": 80 },
+        "address": { "type": "string", "maxLength": 240 },
+        "mapsUrl": { "type": "string", "maxLength": 400 },
+        "cuisine": { "type": "string", "maxLength": 80 },
+        "priceRange": { "type": "string", "enum": ["Budget", "Moderate", "Premium"] },
+        "averageMealCost": { "type": "number" },
+        "menuHighlights": { "type": "array" },
+        "contact": { "type": "string", "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 1200 },
+        "ratingAvg": { "type": "number" },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected", "suspended"] },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "sector", "address", "mapsUrl", "cuisine", "priceRange", "averageMealCost", "menuHighlights", "contact", "description", "ratingAvg", "ownerId", "status", "isDemo", "createdAt", "updatedAt"]
+    },
+    "ServiceListing": {
+      "title": "ServiceListing",
+      "description": "Essential utility and student service listing.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 120 },
+        "category": { "type": "string", "maxLength": 80 },
+        "sector": { "type": "string", "maxLength": 80 },
+        "address": { "type": "string", "maxLength": 240 },
+        "description": { "type": "string", "maxLength": 1200 },
+        "priceInfo": { "type": "string", "maxLength": 100 },
+        "contact": { "type": "string", "maxLength": 120 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected", "suspended"] },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "category", "sector", "address", "description", "priceInfo", "contact", "ownerId", "status", "isDemo", "createdAt", "updatedAt"]
+    },
+    "RideShare": {
+      "title": "RideShare",
+      "description": "Student ride-share offer or request.",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["offer", "request"] },
+        "origin": { "type": "string", "maxLength": 120 },
+        "destination": { "type": "string", "maxLength": 120 },
+        "travelDate": { "type": "string", "maxLength": 20 },
+        "travelTime": { "type": "string", "maxLength": 20 },
+        "seats": { "type": "number" },
+        "contribution": { "type": "number" },
+        "contact": { "type": "string", "maxLength": 120 },
+        "driverOrRiderName": { "type": "string", "maxLength": 100 },
+        "notes": { "type": "string", "maxLength": 800 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["active", "full", "closed", "removed"] },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["type", "origin", "destination", "travelDate", "travelTime", "seats", "contribution", "contact", "driverOrRiderName", "notes", "ownerId", "status", "isDemo", "createdAt", "updatedAt"]
+    },
+    "EventItem": {
+      "title": "EventItem",
+      "description": "Community or university event requiring strict admin approval before public visibility.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 140 },
+        "category": { "type": "string", "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 1200 },
+        "organizer": { "type": "string", "maxLength": 120 },
+        "venue": { "type": "string", "maxLength": 140 },
+        "address": { "type": "string", "maxLength": 240 },
+        "mapsUrl": { "type": "string", "maxLength": 400 },
+        "eventDate": { "type": "string", "maxLength": 20 },
+        "startTime": { "type": "string", "maxLength": 20 },
+        "endTime": { "type": "string", "maxLength": 20 },
+        "entryFeeType": { "type": "string", "enum": ["Free", "Paid"] },
+        "entryFeeAmount": { "type": "number" },
+        "registrationContact": { "type": "string", "maxLength": 140 },
+        "registrationUrl": { "type": "string", "maxLength": 400 },
+        "eventStatus": { "type": "string", "enum": ["Upcoming", "Ongoing", "Completed", "Cancelled"] },
+        "approvalStatus": { "type": "string", "enum": ["pending", "approved", "rejected", "corrections_requested"] },
+        "isPublished": { "type": "boolean" },
+        "reviewedBy": { "type": "string", "maxLength": 128 },
+        "reviewedAt": { "type": "string", "maxLength": 64 },
+        "adminNote": { "type": "string", "maxLength": 500 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "description", "organizer", "venue", "address", "mapsUrl", "eventDate", "startTime", "endTime", "entryFeeType", "entryFeeAmount", "registrationContact", "registrationUrl", "eventStatus", "approvalStatus", "isPublished", "reviewedBy", "reviewedAt", "adminNote", "ownerId", "isDemo", "createdAt", "updatedAt"]
+    },
+    "ReviewItem": {
+      "title": "ReviewItem",
+      "description": "User-submitted review for a hostel, restaurant, or service.",
+      "type": "object",
+      "properties": {
+        "targetType": { "type": "string", "enum": ["hostel", "restaurant", "service"] },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "targetName": { "type": "string", "maxLength": 140 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "maxLength": 800 },
+        "authorId": { "type": "string", "maxLength": 128 },
+        "authorName": { "type": "string", "maxLength": 100 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected", "suspended"] },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["targetType", "targetId", "targetName", "rating", "comment", "authorId", "authorName", "status", "isDemo", "createdAt", "updatedAt"]
+    },
+    "ReviewContact": {
+      "title": "ReviewContact",
+      "description": "Private reviewer email or phone number isolated strictly for administrator verification.",
+      "type": "object",
+      "properties": {
+        "reviewId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "authorName": { "type": "string", "maxLength": 100 },
+        "contactType": { "type": "string", "enum": ["email", "phone"] },
+        "contactValue": { "type": "string", "maxLength": 160 },
+        "targetName": { "type": "string", "maxLength": 140 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reviewId", "authorName", "contactType", "contactValue", "targetName", "createdAt"]
+    },
+    "ConversationRecord": {
+      "title": "ConversationRecord",
+      "description": "Saved AI assistant chat history strictly isolated per user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "scope": { "type": "string", "enum": ["user", "admin"] },
+        "title": { "type": "string", "maxLength": 120 },
+        "messages": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "scope", "title", "messages", "createdAt", "updatedAt"]
+    },
+    "AdPlacement": {
+      "title": "AdPlacement",
+      "description": "Google AdSense placement visibility config managed by admins.",
+      "type": "object",
+      "properties": {
+        "slotKey": { "type": "string", "maxLength": 64 },
+        "label": { "type": "string", "maxLength": 100 },
+        "location": { "type": "string", "maxLength": 160 },
+        "format": { "type": "string", "enum": ["leaderboard", "in-feed", "sidebar"] },
+        "enabled": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slotKey", "label", "location", "format", "enabled", "updatedAt"]
+    },
+    "PlatformSettings": {
+      "title": "PlatformSettings",
+      "description": "Global platform configuration including public FAQs, external ride-share URL, and AdSense publisher ID.",
+      "type": "object",
+      "properties": {
+        "adsensePublisherId": { "type": "string", "maxLength": 80 },
+        "announcement": { "type": "string", "maxLength": 300 },
+        "rideShareAppUrl": { "type": "string", "maxLength": 400 },
+        "faqs": { "type": "array" },
+        "lastBackupAt": { "type": "string", "maxLength": 64 },
+        "demoSeeded": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["adsensePublisherId", "announcement", "faqs", "lastBackupAt", "demoSeeded", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "#/entities/UserProfile" }, "description": "Private user profiles isolated by owner UID or admin." },
+    "/admins/{adminId}": { "schema": { "$ref": "#/entities/AdminRecord" }, "description": "Trusted admin role registry." },
+    "/hostels/{hostelId}": { "schema": { "$ref": "#/entities/Hostel" }, "description": "Hostel listings and submissions." },
+    "/restaurants/{restaurantId}": { "schema": { "$ref": "#/entities/Restaurant" }, "description": "Restaurant listings and submissions." },
+    "/services/{serviceId}": { "schema": { "$ref": "#/entities/ServiceListing" }, "description": "Student service listings and submissions." },
+    "/rides/{rideId}": { "schema": { "$ref": "#/entities/RideShare" }, "description": "Ride-share offers and requests." },
+    "/events/{eventId}": { "schema": { "$ref": "#/entities/EventItem" }, "description": "Events with strict pending-approval and published visibility rules." },
+    "/reviews/{reviewId}": { "schema": { "$ref": "#/entities/ReviewItem" }, "description": "User reviews across hostels, restaurants, and services (no PII)." },
+    "/review_contacts/{reviewId}": { "schema": { "$ref": "#/entities/ReviewContact" }, "description": "Private reviewer email/phone strictly readable only by admins." },
+    "/conversations/{conversationId}": { "schema": { "$ref": "#/entities/ConversationRecord" }, "description": "Private AI conversation histories." },
+    "/advertisements/{adId}": { "schema": { "$ref": "#/entities/AdPlacement" }, "description": "AdSense slot visibility controls." },
+    "/platform_settings/{settingId}": { "schema": { "$ref": "#/entities/PlatformSettings" }, "description": "Global public FAQs, publisher ID, and backup metadata." }
+  }
+}
